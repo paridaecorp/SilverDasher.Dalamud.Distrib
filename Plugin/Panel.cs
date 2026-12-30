@@ -646,6 +646,11 @@ internal sealed class Panel : IDisposable
             ImGui.InputTextWithHint("##code", "网站绑定码", ref code, 48, ImGuiInputTextFlags.Password);
             ImGui.SameLine();
             if (Ui.Press("绑定账号", true) && visit != 0 && !s.Busy && code.Trim().Length > 0) { Send("bind", code); code = ""; }
+            if (Ui.Press("打开个人页面", true)) Dalamud.Utility.Util.OpenLink(AccountPage);
+            if (ImGui.IsItemHovered()) Ui.Tip("用浏览器打开 " + AccountPage);
+            ImGui.PushTextWrapPos();
+            Ui.Dim("没有账号的话先注册并完成石之家认证，然后点“生成绑定码”，填到上面。");
+            ImGui.PopTextWrapPos();
             return;
         }
         Ui.Say("已绑定  " + s.Account);
@@ -655,6 +660,7 @@ internal sealed class Panel : IDisposable
         if (Ui.Press("确认解除绑定")) { Send("unbind"); ImGui.CloseCurrentPopup(); }
         ImGui.EndPopup();
     }
+    private const string AccountPage = "https://nest.garlandtools.cn/account";
     private void Subscriptions(ReceiveOptions o, Menu? menu)
     {
         Ui.Dim("订阅范围");
