@@ -1,18 +1,15 @@
 namespace SilverDasher;
 
-// The game message supplies names. The overlay also needs the exact actor id.
-// Wait for both sources and refuse ambiguous matches, including simultaneous kills.
+// The game's message says who killed it, the object table which one died: 2 s apart, the message last
+// (2.03 to 2.10 s, measured 2026-12-30). Where two killers would fit one death, nobody gets it.
 internal sealed class Attribution
 {
     internal record Hit(string Victim, uint Killer, string Name, uint Home, long At);
-    internal record Death(uint Actor, string Victim, long At)
-    {
-        public bool Checked;
-    }
+    internal record Death(uint Actor, string Victim, long At);
     private readonly Dictionary<uint, uint> alive = [];
     private readonly List<Hit> hits = [];
     private readonly List<Death> deaths = [];
-    private const int Skew = 1200;
+    private const int Usual = 2050, Close = 400, Early = -1200, Late = 3500;
 
     public void HitBy(Hit hit) => hits.Add(hit);
 
@@ -27,19 +24,31 @@ internal sealed class Attribution
         foreach (var id in alive.Keys.Where(id => !nearby.ContainsKey(id)).ToArray()) alive.Remove(id);
     }
 
-    public IEnumerable<(Hit, uint)> Matches(long now)
+    public List<(Hit Hit, Death Death)> Matches(long now)
     {
-        foreach (var death in deaths)
+        var found = new List<(Hit, Death)>();
+        while (deaths.FirstOrDefault(d => now - d.At > Late) is { } death)
         {
-            if (death.Checked || now - death.At < 2 * Skew) continue;
-            death.Checked = true;
-            var matches = hits.Where(h => h.Victim == death.Victim && Math.Abs(h.At - death.At) <= Skew).ToArray();
-            if (matches.Length != 1) continue;
-            var hit = matches[0];
-            if (deaths.Any(d => d.Actor != death.Actor && d.Victim == hit.Victim && Math.Abs(d.At - hit.At) <= Skew)) continue;
-            yield return (hit, death.Actor);
+            // Everything that may belong to this death or to one at the same moment.
+            var same = deaths.Where(d => d.Victim == death.Victim && d.At - death.At <= Close).ToArray();
+            int Off(Hit h, Death? d = null) => (int)Math.Abs(h.At - (d ?? death).At - Usual);
+            var fits = hits.Where(h => h.Victim == death.Victim && h.At - death.At is >= Early and <= Late &&
+                !deaths.Any(d => d.Victim == h.Victim && Off(h, d) < Off(h) - Close)).ToArray();
+            var best = fits.Length == 0 ? 0 : fits.Min(h => Off(h));
+            var near = fits.Where(h => Off(h) <= best + Close).ToArray();
+            deaths.Remove(death);
+            if (near.Length == 0) continue;
+            if (near.Length < same.Length || near.Any(h => h.Killer != near[0].Killer))
+            {
+                deaths.RemoveAll(same.Contains);
+                hits.RemoveAll(near.Contains);
+                continue;
+            }
+            var hit = near.MinBy(h => h.At)!;
+            hits.Remove(hit);
+            found.Add((hit, death));
         }
-        deaths.RemoveAll(d => now - d.At >= 5 * Skew);
-        hits.RemoveAll(h => now - h.At >= 5 * Skew);
+        hits.RemoveAll(h => now - h.At > 2 * Late);
+        return found;
     }
 }

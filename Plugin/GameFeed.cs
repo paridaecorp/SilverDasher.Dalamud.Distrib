@@ -100,9 +100,9 @@ internal sealed class GameFeed(IClientState client, IObjectTable objects, ICondi
             var killer = FindPlayer(id == 557 ? msg.SourceEntity : msg.TargetEntity);
             var victim = id == 557 ? msg.TargetEntity : msg.SourceEntity;
             if (killer == null || victim is not { IsPlayer: false }) return;
-            var name = victim.Name.ExtractText();
-            if (name == "" && victim.ObjStrId != 0)
-                name = data.GetExcelSheet<BNpcName>().GetRowOrDefault(victim.ObjStrId)?.Singular.ExtractText() ?? "";
+            // As the game itself writes it: the sheet's name where there is one.
+            var name = victim.ObjStrId == 0 ? "" : data.GetExcelSheet<BNpcName>().GetRowOrDefault(victim.ObjStrId)?.Singular.ExtractText() ?? "";
+            if (name == "") name = victim.Name.ExtractText();
             if (name != "") attribution.HitBy(new(name, killer.EntityId, killer.Name.TextValue, killer.HomeWorld.RowId, Now()));
             return;
         }
@@ -216,8 +216,8 @@ internal sealed class GameFeed(IClientState client, IObjectTable objects, ICondi
         if (mode == "kill")
         {
             attribution.Observe(mobs, now);
-            foreach (var (hit, actor) in attribution.Matches(now))
-                events.Add(new { victim = hit.Victim, actor, killer = hit.Killer, name = hit.Name, home = hit.Home, at = hit.At });
+            foreach (var (hit, death) in attribution.Matches(now))
+                events.Add(new { victim = hit.Victim, actor = death.Actor, killer = hit.Killer, name = hit.Name, home = hit.Home, at = death.At });
         }
         var localFates = fates.Where(f => f.State is FateState.Running or FateState.Preparing or FateState.Ending or FateState.Ended or FateState.Failed)
             .Select(f => new Fate((int)f.FateId, f.StartTimeEpoch, f.Progress, f.Name.TextValue,
