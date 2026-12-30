@@ -1,0 +1,38 @@
+银山雀儿 SilverDasher 使用的第三方内容 / Third-party material
+以下内容的权利属于各自的权利人，不受银山雀儿许可证的约束。
+The following belongs to its respective owners and is not covered by the SilverDasher licence.
+
+1. MQTTnet 4.2.1 (MQTTnet.dll)
+   https://github.com/dotnet/MQTTnet
+   Copyright (c) .NET Foundation and Contributors. MIT License, text below.
+
+2. Bootstrap Icons (the images named "bi-*")
+   https://github.com/twbs/icons
+   Copyright (c) 2019-2024 The Bootstrap Authors. MIT License, text below.
+
+3. FINAL FANTASY XIV
+   部分图标以及地图、怪物、任务等名称和数据来自《最终幻想XIV》。
+   Some icons, and the names and data of maps, mobs and events, come from FINAL FANTASY XIV.
+   (C) SQUARE ENIX CO., LTD. 本插件与 SQUARE ENIX 及游戏运营方没有关联。
+   This plugin is not affiliated with SQUARE ENIX or the game's operators.
+
+--------------------------------------------------------------------------------
+MIT License (applies to 1 and 2, with the copyright lines given there)
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.

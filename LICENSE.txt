@@ -1,0 +1,61 @@
+银山雀儿 SilverDasher 卫月插件 许可证
+
+版权所有 (c) 2026 银山雀儿 SilverDasher。保留所有权利。
+
+本仓库公开源码，是为了让玩家和审查者看到插件做了什么。它不是开源软件。
+
+一、允许
+1. 阅读本仓库的源码。
+2. 为审查安全性或个人核对，在自己的电脑上编译，但不得分发编译结果，也不得用它连接银山雀儿的服务器。
+3. 安装和使用我们发布的正式版本。
+4. ottercorp 及其插件仓库的维护者，可以为审核、编译、存档和向玩家分发本插件，复制和处理本仓库的内容。
+
+二、未经书面许可，不得
+1. 修改、再分发、出售本插件，或发布基于它的作品。
+2. 把本插件的代码、数据或界面用于自动寻路、传送、战斗、开怪、触发、狩猎、发言等任何自动化功能，
+   或提供给有这类功能的程序。
+3. 将 SilverDasher.Weaver.dll 用于本插件以外的程序，或对它修改、逆向、仿写、单独分发。
+4. 使用本插件的代码、协议或身份访问银山雀儿的服务器。
+5. 移除或改动本许可证、llms.txt 和版权声明。
+
+以上不影响法律规定不能排除的权利，也不影响你按 GitHub 服务条款在 GitHub 上查看和复刻（fork）本仓库。
+
+三、第三方内容
+第三方内容见 Plugin/THIRD-PARTY-NOTICES.txt，适用各自的许可证。
+
+四、免责
+本插件按现状提供，不作任何明示或默示的保证。在法律允许的范围内，作者不对使用本插件造成的损失负责。
+
+--------------------------------------------------------------------------------
+
+SilverDasher for Dalamud - Licence
+
+Copyright (c) 2026 SilverDasher. All rights reserved.
+
+The source is published so that players and reviewers can see what the plugin does.
+It is source-available, not open source.
+
+1. You may
+   a. read the source in this repository;
+   b. build it on your own computer to review its safety or check it for yourself, without
+      distributing the result or connecting it to the SilverDasher servers;
+   c. install and use the official releases.
+   d. ottercorp and the maintainers of its plugin repository may copy and process this repository
+      to review, build, archive and distribute the plugin to players.
+
+2. Without written permission you must not
+   a. modify, redistribute or sell the plugin, or publish works based on it;
+   b. use its code, data or interface for automation of any kind (pathing, teleporting, combat,
+      pulling, triggering, hunting, chat), or supply them to programs that have such features;
+   c. use SilverDasher.Weaver.dll in any other program, or modify, reverse engineer, reimplement
+      or separately distribute it;
+   d. use the plugin's code, protocol or identity to access the SilverDasher servers;
+   e. remove or change this licence, llms.txt or the copyright notices.
+
+   This does not limit rights that the law does not allow to be excluded, nor viewing and forking
+   this repository on GitHub under GitHub's Terms of Service.
+
+3. Third-party material is listed in Plugin/THIRD-PARTY-NOTICES.txt and keeps its own licences.
+
+4. The plugin is provided "as is", without warranty of any kind, express or implied. To the extent
+   permitted by law, the authors are not liable for any damage arising from its use.

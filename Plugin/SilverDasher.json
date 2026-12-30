@@ -1,0 +1,10 @@
+{
+  "Author": "SilverDasher",
+  "Name": "银山雀儿",
+  "ApplicableVersion": "any",
+  "CanUnloadAsync": false,
+  "Punchline": "狩猎、FATE、CE、排点和岛屿追踪",
+  "Description": "与其他安装本插件的玩家共享你附近的狩猎、fate与CE信息。根据信息共享原则，插件使用期间，银山雀儿会自动上报上报狩猎、FATE、CE、触发贡献、跨服排队和特殊场景探索岛屿识别数据。同时，我们使用您的角色名与设备唯一标识进行身份认证与消息加密工作，可能会采集相关信息。设备信息为Hash过的id，仅用于身份认证和消息加密用途，不会分享给任何第三方。「启用订阅」只影响接收，隐藏窗口仍会上报。/sdash 打开，/sdash settings 设置，/sdash hide 隐藏。不推荐与ACT版本同时使用。",
+  "Tags": ["狩猎", "FATE", "优雷卡", "博兹雅", "新月岛", "特殊场景探索"],
+  "CategoryTags": ["utility"],
+}

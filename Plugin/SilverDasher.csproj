@@ -1,0 +1,22 @@
+<Project Sdk="Dalamud.NET.Sdk/15.0.0">
+  <PropertyGroup>
+    <!-- Also the plugin's internal name: users' settings are stored under it, never change it. -->
+    <AssemblyName>SilverDasher</AssemblyName>
+    <!-- The source is not public: no repository address or debug symbols inside the DLL. -->
+    <GenerateRepositoryUrlAttribute>false</GenerateRepositoryUrlAttribute>
+    <DebugType Condition="'$(Configuration)' == 'Release'">none</DebugType>
+  </PropertyGroup>
+  <!-- The SDK looks for the international launcher; the Chinese one comes first here. DALAMUD_HOME or -p:DalamudLibPath still win. -->
+  <PropertyGroup Condition="'$(DALAMUD_HOME)' == '' and Exists('$(APPDATA)\XIVLauncherCN\addon\Hooks\dev')">
+    <DalamudLibPath>$(APPDATA)\XIVLauncherCN\addon\Hooks\dev\</DalamudLibPath>
+    <AssemblySearchPaths>$(DalamudLibPath);$(AssemblySearchPaths)</AssemblySearchPaths>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="MQTTnet" HintPath="../lib/MQTTnet.dll" />
+    <EmbeddedResource Include="Assets/*.png" LogicalName="SilverDasher.%(Filename)" />
+    <EmbeddedResource Include="Core/catalog.json" LogicalName="SilverDasher.Catalog" />
+    <EmbeddedResource Include="Core/islands.json" LogicalName="SilverDasher.Islands" />
+    <None Include="../lib/SilverDasher.Weaver.dll" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="llms.txt;THIRD-PARTY-NOTICES.txt" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>
